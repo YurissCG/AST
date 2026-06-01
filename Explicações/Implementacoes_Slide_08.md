@@ -1,30 +1,17 @@
-# Slide 08 - Previsao com Regressao em Series Temporais
+# Slide 08 - Previsão com Regressão em Séries Temporais
 
-## Conteudo do slide
+Conceitos: variável dependente/independente, intercepto e inclinação (ŷ = b0 + b1·x), regressão simples e múltipla, ARIMA e ARIMAX.
 
-- Regressao linear: y_hat = b0 + b1*x, onde b0 e intercepto e b1 e inclinacao
-- Regressao simples (Y ~ X) e multipla (Y ~ X1 + X2 + ... + Xn)
-- Para series temporais, tendencia (trend) e sazonalidade (season) podem ser usadas como variaveis independentes
-- ARIMA: foco em previsao pura, usa historico da serie; SARIMA para series sazonais
-- ARIMAX = ARIMA + variaveis explicativas (independentes)
-- Regressao linear ignora dependencia temporal; se residuos forem autocorrelacionados, o modelo e inadequado
+## O que foi implementado
 
-## O que o codigo faz
+**Parte 1 — Regressão linear (páginas 10-12):**
+Dados sintéticos de DriversKilled simulados. Três modelos OLS com statsmodels: tendência, sazonalidade e tendência+sazonalidade. Validação com KFold (k=5) e previsão de 12 meses futuros plotando os três modelos juntos.
 
-Parte 1: cria dados sinteticos (DriversKilled simulado), ajusta tres modelos de regressao com statsmodels (tendencia, sazonalidade, tendencia+sazonalidade), calcula o CV com KFold e plota a previsao de 12 meses comparando os tres modelos.
+**Parte 2 — ARIMA e ARIMAX (páginas 13-14):**
+Base Seatbelts do Rdatasets. ARIMA sazonal (m=12) ajustado no período 1980-1983 e previsão de 12 meses. Depois ARIMAX com a variável `drivers` como regressor externo, comparando os dois no mesmo gráfico.
 
-Parte 2: carrega a base Seatbelts do Rdatasets, ajusta ARIMA sazonal com auto_arima (m=12) no periodo 1980-1983 e faz a previsao de 12 meses. Depois ajusta ARIMAX com a variavel 'drivers' como regressor externo e plota a comparacao entre os dois modelos.
+**Obs:** o slide usa o parâmetro `exogenous` no pmdarima, mas na versão 2.x ele foi renomeado para `X`. Troquei nos dois lugares (fit e predict).
 
-## Correcao necessaria
+**Dependências:** `pip install numpy pandas matplotlib statsmodels scikit-learn pmdarima`
 
-O slide usa o parametro `exogenous` no ARIMAX, mas nas versoes atuais do pmdarima (2.x) esse parametro foi renomeado para `X`. Usei `X` tanto no ajuste quanto na previsao para o codigo rodar na instalacao atual da biblioteca.
-
-## Dependencias
-
-pip install numpy pandas matplotlib statsmodels scikit-learn pmdarima
-
-## Como rodar
-
-python Codigo_Slide_08.py
-
-A parte do ARIMA carrega a base Seatbelts do Rdatasets (precisa de internet).
+**Executar:** `python Codigo_Slide_08.py`

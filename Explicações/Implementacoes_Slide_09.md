@@ -1,29 +1,19 @@
-# Slide 09 - Previsoes com Redes Neurais em Series Temporais
+# Slide 09 - Previsões com Redes Neurais em Séries Temporais
 
-## Conteudo do slide
+RNA para séries temporais: quando usar (dados não-lineares, muita variabilidade) e quando não usar (poucos dados, padrões simples). Tipos: MLP, RNN, LSTM/GRU, CNN.
 
-- RNA para ST: mais eficiente que ARIMA/regressao quando ha nao-linearidade e muitos dados com padroes ocultos
-- RNA nao e indicada com poucos dados ou pouca variabilidade
-- MLP: janela fixa de lags como features, ignora ordem temporal, simples e rapido
-- LSTM: memoria de longo prazo, preserva ordem temporal, treino mais lento e muitos hiperparametros
-- Tabela comparativa: MLP, RNN, LSTM/GRU, CNN - cada um indicado para um tipo de serie
+## MLP (página 7)
 
-## O que o codigo faz
+Base co2 do statsmodels. A função `create_features` constrói janelas de 12 lags como entrada. Divisão 80/20, normalização com StandardScaler e MLPRegressor com camadas (50, 25). O gráfico compara real vs. previsto no conjunto de teste.
 
-Parte 1 (MLP, pagina 7): carrega a base co2 do statsmodels, cria features com janela de 12 lags, divide 80/20, normaliza com StandardScaler e treina MLPRegressor com camadas (50, 25). Plota Real vs. MLP e exibe o erro medio absoluto.
+## LSTM (páginas 8-10)
 
-Parte 2 (LSTM, paginas 8-10): reamostra co2 por mes, normaliza com MinMaxScaler e prepara janelas com LOOK_BACK=12 e HORIZON=24. Treina Sequential com LSTM(64) + Dense(32) + Dense(24) por 100 epocas e plota a previsao dos proximos 24 meses junto do historico.
+Mesma base co2, reamostrada por mês. Normalização com MinMaxScaler. Janela de entrada LOOK_BACK=12 e horizonte de saída HORIZON=24.
 
-## Observacoes
+Arquitetura: LSTM(64, tanh) → Dense(32, relu) → Dense(24). Os imports de Dropout, BatchNormalization e Bidirectional estão no código mas comentados, igual ao slide. Treinamento com Adam (lr=0.001), loss MSE, 100 épocas.
 
-O treinamento com 100 epocas pode demorar. Para testar mais rapido, basta reduzir a variavel EPOCHS no codigo.
+Se quiser rodar mais rápido, reduza a variável `EPOCHS`.
 
-Os imports de Dropout, BatchNormalization e Bidirectional estao disponiveis mas comentados, exatamente como aparecem no slide do professor.
+**Dependências:** `pip install numpy pandas matplotlib scikit-learn statsmodels tensorflow`
 
-## Dependencias
-
-pip install numpy pandas matplotlib scikit-learn statsmodels tensorflow
-
-## Como rodar
-
-python Codigo_Slide_09.py
+**Executar:** `python Codigo_Slide_09.py`
