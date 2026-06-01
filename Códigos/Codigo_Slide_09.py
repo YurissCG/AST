@@ -7,16 +7,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-print("\n" + "="*70)
-print("SLIDE 09 - PREVISOES COM REDES NEURAIS EM SERIES TEMPORAIS")
-print("="*70 + "\n")
-
-
-# ======================================================================
-# PARTE 1 - PREVISAO COM MLP REGRESSOR (pagina 7)
-# Multilayer Perceptron: usa uma janela fixa de lags como features.
-# ======================================================================
-print("[PARTE 1] PREVISAO COM MLP REGRESSOR\n")
+# MLP Regressor (pagina 7) - usa janela fixa de lags como features
 
 from sklearn.neural_network import MLPRegressor
 from sklearn.preprocessing import StandardScaler
@@ -60,11 +51,7 @@ plt.show()
 print(f"Erro: {np.mean(np.abs(y_test - y_pred)):.2f}\n")
 
 
-# ======================================================================
-# PARTE 2 - PREVISAO COM REDE LSTM (paginas 8 a 10)
-# LSTM: preserva a ordem temporal e captura dependencias de longo prazo.
-# ======================================================================
-print("[PARTE 2] PREVISAO COM REDE LSTM\n")
+# Rede LSTM (paginas 8 a 10) - preserva ordem temporal, captura dependencias longas
 
 from sklearn.preprocessing import MinMaxScaler
 from tensorflow.keras.models import Sequential
@@ -134,4 +121,3 @@ plt.legend()
 plt.tight_layout()
 plt.show()
 
-print("\nFim da execucao\n")

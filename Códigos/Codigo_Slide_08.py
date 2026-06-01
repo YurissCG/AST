@@ -7,15 +7,6 @@ import matplotlib.pyplot as plt
 import statsmodels.formula.api as smf  # Regressao linear do statsmodels ou sklearn
 from sklearn.metrics import mean_squared_error
 
-print("\n" + "="*70)
-print("SLIDE 08 - PREVISAO COM REGRESSAO EM SERIES TEMPORAIS")
-print("="*70 + "\n")
-
-
-# ======================================================================
-# PARTE 1 - PREVISAO COM REGRESSAO LINEAR (paginas 10 a 12)
-# ======================================================================
-print("[PARTE 1] PREVISAO COM REGRESSAO LINEAR\n")
 
 # --- Criar dados sinteticos (dados simulados) ---
 dates = pd.date_range(start='1980-01-01', periods=192, freq='ME')
@@ -81,10 +72,6 @@ plt.tight_layout()
 plt.show()
 
 
-# ======================================================================
-# PARTE 2 - PREVISAO COM ARIMA E ARIMAX (paginas 13 e 14)
-# ======================================================================
-print("[PARTE 2] PREVISAO COM ARIMA E ARIMAX\n")
 
 from pmdarima import auto_arima
 from statsmodels.datasets import get_rdataset
@@ -138,4 +125,3 @@ plt.title('Comparacao de Modelos ARIMA')
 plt.tight_layout()
 plt.show()
 
-print("\nFim da execucao\n")

@@ -2,20 +2,8 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-print("\n" + "="*70)
-print("SLIDE 07 - METRICAS DE DESEMPENHO E ERRO")
-print("="*70 + "\n")
-
-
-# ----------------------------------------------------------------------
-# Calcula as metricas de erro entre os valores reais e os previstos.
-#
-# Observacao importante (correcao de robustez):
-# O slide faz "y_true = np.array(y_true)" e depois "naive_forecast[0] = np.nan".
-# Se a entrada for um array de inteiros (como o exemplo da pagina 16),
-# atribuir np.nan a um array int gera ValueError. Por isso convertemos
-# explicitamente para float (dtype=float), mantendo a mesma logica do slide.
-# ----------------------------------------------------------------------
+# Correcao: o slide usa np.array(y_true) sem dtype, mas se a entrada for int
+# e depois atribuirmos np.nan, da ValueError. Por isso forcamos dtype=float.
 def calcular_metricas_Erro(y_true, y_pred, naive_forecast=None):
     """
     Parametros:
@@ -77,12 +65,7 @@ def calcular_metricas_Erro(y_true, y_pred, naive_forecast=None):
     }
 
 
-# ----------------------------------------------------------------------
-# Metricas conceituais apresentadas nos slides 9 e 12 (ME e MPE).
-# Nao fazem parte do dicionario retornado pela funcao do slide, mas sao
-# explicadas no material, entao incluimos como funcao auxiliar para que
-# o exemplo numerico da tabela possa ser reproduzido por completo.
-# ----------------------------------------------------------------------
+# ME e MPE nao estao no retorno da funcao principal mas aparecem nos slides 9 e 12
 def calcular_ME_MPE(y_true, y_pred):
     """ME (Erro Medio) e MPE (Erro Percentual Medio) - dependem do sinal."""
     y_true = np.array(y_true, dtype=float)
@@ -96,10 +79,8 @@ def calcular_ME_MPE(y_true, y_pred):
 
 if __name__ == "__main__":
 
-    # ------------------------------------------------------------------
-    # PARTE 1 - Exemplo pratico do slide (pagina 16)
-    # ------------------------------------------------------------------
-    print("[PARTE 1] EXEMPLO PRATICO DO SLIDE (pagina 16)\n")
+    # --- EXEMPLO PRATICO ---
+    print("Exemplo pratico - pagina 16\n")
 
     # Dados de exemplo (substitua pelos seus dados reais e previsoes)
     dados_reais = np.array([120, 135, 148, 165, 180])
@@ -114,13 +95,9 @@ if __name__ == "__main__":
         print(f"  {nome}: {valor:.4f}")
     print()
 
-    # ------------------------------------------------------------------
-    # PARTE 2 - Validacao com a tabela dos slides 9 a 12
-    # Confere se a funcao reproduz os valores calculados a mao no material:
+    # Validacao com a tabela dos slides 9 a 12
     # ME = -0,76 | MAE = 0,77 | RMSE = 1,46 | MPE = -18,14 | MAPE = 18,24
-    # Nos slides: y_true = coluna "Atual", y_pred = coluna "Previsto"
-    # ------------------------------------------------------------------
-    print("[PARTE 2] VALIDACAO COM A TABELA DOS SLIDES 9 A 12\n")
+    print("Validacao com a tabela dos slides 9 a 12\n")
 
     previsto = [3.34, 4.18, 3.00, 2.99, 4.51, 5.18, 8.18]
     atual    = [3.00, 4.00, 3.00, 3.00, 4.50, 4.00, 4.50]
@@ -136,13 +113,8 @@ if __name__ == "__main__":
     print(f"  MAPE: {m['MAPE']:8.4f}   (slide:  18,24)")
     print()
 
-    # ------------------------------------------------------------------
-    # PARTE 3 - Pratica: Holdout e Avaliacao de Erro (pagina 17)
-    # Base de dados fdeaths (mortes mensais por doencas pulmonares no Reino
-    # Unido, 1974-1979). Conjunto de treinamento de 1974 ate 1977 (inclusive)
-    # e conjunto de teste de 1978 ate 1979 (inclusive).
-    # ------------------------------------------------------------------
-    print("[PARTE 3] PRATICA - HOLDOUT COM A BASE fdeaths (pagina 17)\n")
+    # Pratica: Holdout com a base fdeaths (pagina 17)
+    print("Holdout com fdeaths (pagina 17)\n")
 
     # fdeaths esta no pacote 'datasets' do R, disponivel via Rdatasets
     url = ("https://raw.githubusercontent.com/vincentarelbundock/"
@@ -190,4 +162,3 @@ if __name__ == "__main__":
     plt.tight_layout()
     plt.show()
 
-    print("\nFim da execucao\n")
